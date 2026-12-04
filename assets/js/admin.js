@@ -724,6 +724,29 @@
     window.scrollTo(0, 0);
   }
 
+  async function checkExistingGoogleSession() {
+    const cloud = readCloudSettings();
+    if (!cloud.config || !cloud.ownerEmailHashes.length) return;
+    try {
+      const mod = await initCloud();
+      if (!mod) return;
+      const user = mod.currentUser();
+      if (!user) return;
+      const hash = await mod.hashEmail(user.email);
+      if (cloud.ownerEmailHashes.includes(hash)) {
+        state.cloudUser = user;
+        startSession();
+        if ($("[data-shell]").hidden) openPanel();
+      } else {
+        await mod.signOutGoogle();
+        clearSession();
+        window.location.replace("about.html");
+      }
+    } catch (error) {
+      // Leave the login gate in place if Firebase is unreachable.
+    }
+  }
+
   function boot() {
     if (!window.crypto || !window.crypto.subtle) {
       showGate("unsupported");
@@ -734,7 +757,10 @@
     if (credential && credential.hash && credential.salt) {
       state.cred = credential;
       if (hasSession()) openPanel();
-      else showGate("login");
+      else {
+        showGate("login");
+        checkExistingGoogleSession();
+      }
       return;
     }
     const cloud = readCloudSettings();
@@ -744,6 +770,7 @@
     }
     if (hasSession()) openPanel();
     else showGate("login");
+    checkExistingGoogleSession();
   }
 
   function refreshSaveState() {
@@ -1854,7 +1881,9 @@
       adminToast(`Google connected as ${user.email}.`);
     } catch (error) {
       if (error && error.notOwner) {
-        setGateError("[data-login-error]", notOwnerMessage(error.email || "this account"));
+        clearSession();
+        window.location.replace("about.html");
+        return;
       } else {
         setGateError("[data-login-error]", cloudErrorMessage(error));
       }
