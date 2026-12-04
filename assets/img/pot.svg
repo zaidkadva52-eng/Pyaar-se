@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Crochet desk flower pot illustration</title>
+  <desc id="desc">A small terracotta pot with cream and marigold crochet flowers.</desc>
+  <rect width="800" height="1000" fill="#f3ece2"/>
+  <circle cx="630" cy="230" r="140" fill="#e9ddcd" opacity="0.6"/>
+  <circle cx="160" cy="780" r="160" fill="#e5d8c6" opacity="0.5"/>
+  <g transform="translate(400 560)">
+    <path d="M-150 0 L150 0 L115 250 C 105 290, -105 290, -115 250 Z" fill="#b45f45" stroke="#8f4632" stroke-width="8"/>
+    <rect x="-170" y="-35" width="340" height="60" rx="18" fill="#c96f52" stroke="#8f4632" stroke-width="7"/>
+    <path d="M-100 60 L100 60" stroke="#e7a6a0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-70 120 L70 120" stroke="#e7a6a0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <g stroke="#5f6d53" stroke-width="8" fill="none" stroke-linecap="round">
+      <path d="M0 0 C -10 -90, -20 -150, -60 -220"/>
+      <path d="M0 0 C 0 -80, 0 -150, 0 -240"/>
+      <path d="M0 0 C 15 -90, 30 -150, 70 -210"/>
+    </g>
+    <g fill="#7c8b6f" stroke="#5f6d53" stroke-width="4">
+      <path d="M-20 -120 C -70 -130, -95 -100, -90 -70 C -50 -65, -25 -90, -20 -120 Z"/>
+      <path d="M20 -140 C 70 -150, 95 -120, 90 -90 C 50 -85, 25 -110, 20 -140 Z"/>
+    </g>
+    <g fill="#fbf7f0" stroke="#8f4632" stroke-width="5">
+      <circle cx="-60" cy="-250" r="52"/>
+      <circle cx="0" cy="-290" r="58"/>
+      <circle cx="70" cy="-240" r="50"/>
+    </g>
+    <g fill="#c9a45c" stroke="#8f6b32" stroke-width="4">
+      <circle cx="-60" cy="-250" r="22"/><circle cx="0" cy="-290" r="24"/><circle cx="70" cy="-240" r="21"/>
+    </g>
+    <g fill="#b45f45">
+      <circle cx="-60" cy="-250" r="7"/><circle cx="0" cy="-290" r="8"/><circle cx="70" cy="-240" r="7"/>
+    </g>
+  </g>
+  <g fill="#8f4632" opacity="0.45">
+    <circle cx="180" cy="220" r="4"/><circle cx="650" cy="720" r="5"/><circle cx="150" cy="900" r="4"/><circle cx="680" cy="860" r="5"/>
+  </g>
+</svg>

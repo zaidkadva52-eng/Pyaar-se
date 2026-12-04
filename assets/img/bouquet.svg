@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Hand-crocheted everlasting bouquet illustration</title>
+  <desc id="desc">A wrapped bouquet of terracotta, ivory and sage crochet tulips.</desc>
+  <rect width="800" height="1000" fill="#f3ece2"/>
+  <circle cx="650" cy="170" r="120" fill="#e9ddcd" opacity="0.7"/>
+  <circle cx="130" cy="820" r="150" fill="#e5d8c6" opacity="0.55"/>
+  <g stroke="#8f4632" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M400 610 C 390 520, 370 470, 315 390"/>
+    <path d="M400 610 C 400 510, 400 450, 400 340"/>
+    <path d="M400 610 C 415 515, 440 460, 490 385"/>
+    <path d="M400 610 C 380 540, 340 500, 270 455"/>
+    <path d="M400 610 C 425 540, 470 505, 535 465"/>
+  </g>
+  <g>
+    <path d="M315 390 C 270 360, 255 300, 290 270 C 325 240, 370 270, 375 320 C 380 355, 350 400, 315 390 Z" fill="#b45f45" stroke="#8f4632" stroke-width="6"/>
+    <path d="M315 390 C 300 340, 300 300, 320 280" fill="none" stroke="#f3c9b8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M400 340 C 355 310, 345 245, 385 215 C 425 185, 470 220, 468 270 C 466 310, 435 350, 400 340 Z" fill="#f7efe3" stroke="#8f4632" stroke-width="6"/>
+    <path d="M400 340 C 390 290, 395 245, 415 225" fill="none" stroke="#d9b9a8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M490 385 C 450 355, 445 295, 480 270 C 515 245, 560 275, 558 320 C 556 360, 525 395, 490 385 Z" fill="#7c8b6f" stroke="#5f6d53" stroke-width="6"/>
+    <path d="M490 385 C 480 335, 485 295, 505 275" fill="none" stroke="#b9c4aa" stroke-width="7" stroke-linecap="round"/>
+    <path d="M270 455 C 230 425, 220 370, 250 345 C 280 320, 320 345, 325 385 C 330 420, 305 460, 270 455 Z" fill="#c9a45c" stroke="#8f6b32" stroke-width="6"/>
+    <path d="M270 455 C 258 415, 260 380, 278 360" fill="none" stroke="#efd9a9" stroke-width="7" stroke-linecap="round"/>
+    <path d="M535 465 C 500 435, 495 380, 525 355 C 555 330, 595 355, 598 395 C 601 430, 570 470, 535 465 Z" fill="#e7a6a0" stroke="#a65f5a" stroke-width="6"/>
+    <path d="M535 465 C 525 420, 528 385, 546 365" fill="none" stroke="#f6d2ce" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M300 590 L400 720 L500 590 L470 810 C 450 845, 350 845, 330 810 Z" fill="#fbf7f0" stroke="#8f4632" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M330 810 C 350 785, 450 785, 470 810" fill="none" stroke="#c9a45c" stroke-width="9"/>
+    <path d="M355 700 C 380 720, 420 720, 445 700" fill="none" stroke="#d9c7b3" stroke-width="5"/>
+    <path d="M400 720 L400 795" stroke="#c9a45c" stroke-width="7"/>
+  </g>
+  <g fill="#8f4632" opacity="0.5">
+    <circle cx="220" cy="210" r="4"/><circle cx="580" cy="250" r="5"/><circle cx="650" cy="430" r="4"/>
+    <circle cx="160" cy="560" r="5"/><circle cx="690" cy="700" r="4"/><circle cx="210" cy="900" r="5"/>
+  </g>
+</svg>

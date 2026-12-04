@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Hand-crocheted bow clip illustration</title>
+  <desc id="desc">A dusty rose crochet bow with a gold clip.</desc>
+  <rect width="800" height="1000" fill="#f3ece2"/>
+  <circle cx="640" cy="240" r="150" fill="#e9ddcd" opacity="0.6"/>
+  <circle cx="150" cy="760" r="170" fill="#e5d8c6" opacity="0.5"/>
+  <g transform="translate(400 470)">
+    <path d="M-20 20 C -100 -40, -220 -80, -250 -20 C -280 40, -200 130, -90 110 C -50 100, -20 70, -20 20 Z" fill="#e7a6a0" stroke="#8f4632" stroke-width="7"/>
+    <path d="M20 20 C 100 -40, 220 -80, 250 -20 C 280 40, 200 130, 90 110 C 50 100, 20 70, 20 20 Z" fill="#e7a6a0" stroke="#8f4632" stroke-width="7"/>
+    <path d="M-90 20 C -140 -10, -190 -10, -215 15" fill="none" stroke="#f6d2ce" stroke-width="8" stroke-linecap="round"/>
+    <path d="M90 20 C 140 -10, 190 -10, 215 15" fill="none" stroke="#f6d2ce" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-55 75 C -90 150, -130 220, -155 280 C -120 290, -80 270, -55 235 C -35 205, -25 140, -20 90 Z" fill="#d98c86" stroke="#8f4632" stroke-width="6"/>
+    <path d="M55 75 C 90 150, 130 220, 155 280 C 120 290, 80 270, 55 235 C 35 205, 25 140, 20 90 Z" fill="#d98c86" stroke="#8f4632" stroke-width="6"/>
+    <rect x="-48" y="-8" width="96" height="70" rx="24" fill="#c9a45c" stroke="#8f6b32" stroke-width="5"/>
+    <path d="M-28 20 C -10 35, 10 35, 28 20" fill="none" stroke="#efd9a9" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-38" y="-70" width="76" height="26" rx="12" fill="#c9a45c" stroke="#8f6b32" stroke-width="5"/>
+    <rect x="-28" y="-92" width="56" height="18" rx="8" fill="#fbf7f0" stroke="#8f6b32" stroke-width="4"/>
+  </g>
+  <g fill="#8f4632" opacity="0.45">
+    <circle cx="190" cy="220" r="4"/><circle cx="620" cy="700" r="5"/><circle cx="680" cy="850" r="4"/><circle cx="130" cy="900" r="5"/>
+  </g>
+</svg>

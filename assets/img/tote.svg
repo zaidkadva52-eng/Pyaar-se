@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Crochet granny square tote bag illustration</title>
+  <desc id="desc">A cream crochet tote bag with terracotta and sage granny squares.</desc>
+  <rect width="800" height="1000" fill="#f3ece2"/>
+  <circle cx="640" cy="240" r="150" fill="#e9ddcd" opacity="0.6"/>
+  <circle cx="150" cy="790" r="160" fill="#e5d8c6" opacity="0.5"/>
+  <g transform="translate(400 520)">
+    <path d="M-190 -170 C -190 -280, 190 -280, 190 -170" fill="none" stroke="#8f4632" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-190 -170 C -190 -280, 190 -280, 190 -170" fill="none" stroke="#d9b9a8" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-210 -170 L210 -170 L170 280 C 160 320, -160 320, -170 280 Z" fill="#fbf7f0" stroke="#8f4632" stroke-width="8" stroke-linejoin="round"/>
+    <g stroke="#8f4632" stroke-width="4" opacity="0.8">
+      <rect x="-150" y="-120" width="100" height="100" fill="#e7a6a0"/>
+      <rect x="-40" y="-120" width="100" height="100" fill="#c9a45c"/>
+      <rect x="70" y="-120" width="80" height="100" fill="#7c8b6f"/>
+      <rect x="-150" y="-10" width="100" height="100" fill="#7c8b6f"/>
+      <rect x="-40" y="-10" width="100" height="100" fill="#e7a6a0"/>
+      <rect x="70" y="-10" width="80" height="100" fill="#c9a45c"/>
+      <rect x="-150" y="100" width="100" height="100" fill="#c9a45c"/>
+      <rect x="-40" y="100" width="100" height="100" fill="#7c8b6f"/>
+      <rect x="70" y="100" width="80" height="100" fill="#e7a6a0"/>
+    </g>
+    <g fill="none" stroke="#fbf7f0" stroke-width="4" opacity="0.7">
+      <circle cx="-100" cy="-70" r="24"/><circle cx="10" cy="-70" r="24"/><circle cx="110" cy="-70" r="20"/>
+      <circle cx="-100" cy="40" r="24"/><circle cx="10" cy="40" r="24"/><circle cx="110" cy="40" r="20"/>
+      <circle cx="-100" cy="150" r="24"/><circle cx="10" cy="150" r="24"/><circle cx="110" cy="150" r="20"/>
+    </g>
+    <rect x="-46" y="210" width="92" height="42" rx="8" fill="#c9a45c" stroke="#8f6b32" stroke-width="5"/>
+    <path d="M-22 230 L22 230" stroke="#fbf7f0" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="#8f4632" opacity="0.45">
+    <circle cx="170" cy="220" r="4"/><circle cx="650" cy="720" r="5"/><circle cx="160" cy="900" r="4"/><circle cx="690" cy="870" r="5"/>
+  </g>
+</svg>

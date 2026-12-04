@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Hand-crocheted bridal gajra illustration</title>
+  <desc id="desc">A circular garland of ivory and marigold crochet flowers with sage leaves.</desc>
+  <rect width="800" height="1000" fill="#f3ece2"/>
+  <circle cx="400" cy="500" r="270" fill="none" stroke="#d9c7b3" stroke-width="2" stroke-dasharray="4 12"/>
+  <g fill="#fbf7f0" stroke="#8f4632" stroke-width="4">
+    <g transform="translate(400 235)"><circle r="34"/><circle cx="-24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="-24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle r="10" fill="#b45f45" stroke="none"/></g>
+    <g transform="translate(555 290) rotate(30)"><circle r="28"/><circle cx="-20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="-20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle r="8" fill="#8f4632" stroke="none"/></g>
+    <g transform="translate(660 420) rotate(60)"><circle r="32"/><circle cx="-22" cy="-22" r="16" fill="#c9a45c" stroke="none"/><circle cx="22" cy="-22" r="16" fill="#c9a45c" stroke="none"/><circle cx="-22" cy="22" r="16" fill="#c9a45c" stroke="none"/><circle cx="22" cy="22" r="16" fill="#c9a45c" stroke="none"/><circle r="9" fill="#b45f45" stroke="none"/></g>
+    <g transform="translate(665 585) rotate(100)"><circle r="28"/><circle cx="-20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="-20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle r="8" fill="#8f4632" stroke="none"/></g>
+    <g transform="translate(560 715) rotate(140)"><circle r="34"/><circle cx="-24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="-24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle r="10" fill="#b45f45" stroke="none"/></g>
+    <g transform="translate(400 760) rotate(180)"><circle r="28"/><circle cx="-20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="-20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle r="8" fill="#8f4632" stroke="none"/></g>
+    <g transform="translate(240 715) rotate(220)"><circle r="32"/><circle cx="-22" cy="-22" r="16" fill="#c9a45c" stroke="none"/><circle cx="22" cy="-22" r="16" fill="#c9a45c" stroke="none"/><circle cx="-22" cy="22" r="16" fill="#c9a45c" stroke="none"/><circle cx="22" cy="22" r="16" fill="#c9a45c" stroke="none"/><circle r="9" fill="#b45f45" stroke="none"/></g>
+    <g transform="translate(140 585) rotate(260)"><circle r="28"/><circle cx="-20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="-20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle r="8" fill="#8f4632" stroke="none"/></g>
+    <g transform="translate(145 420) rotate(300)"><circle r="34"/><circle cx="-24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="-24" r="18" fill="#c9a45c" stroke="none"/><circle cx="-24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle cx="24" cy="24" r="18" fill="#c9a45c" stroke="none"/><circle r="10" fill="#b45f45" stroke="none"/></g>
+    <g transform="translate(245 290) rotate(330)"><circle r="28"/><circle cx="-20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="-20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="-20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle cx="20" cy="20" r="15" fill="#e7a6a0" stroke="none"/><circle r="8" fill="#8f4632" stroke="none"/></g>
+  </g>
+  <g fill="#7c8b6f" stroke="#5f6d53" stroke-width="3">
+    <path d="M400 300 C 370 310, 355 340, 365 365 C 395 355, 410 330, 400 300 Z"/>
+    <path d="M600 490 C 630 500, 645 530, 635 555 C 605 545, 590 520, 600 490 Z"/>
+    <path d="M200 490 C 170 500, 155 530, 165 555 C 195 545, 210 520, 200 490 Z"/>
+    <path d="M400 700 C 370 690, 355 660, 365 635 C 395 645, 410 670, 400 700 Z"/>
+  </g>
+  <path d="M400 980 C 390 900, 410 860, 400 800" fill="none" stroke="#c9a45c" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#8f4632" opacity="0.45">
+    <circle cx="170" cy="200" r="4"/><circle cx="650" cy="230" r="5"/><circle cx="700" cy="780" r="4"/><circle cx="120" cy="850" r="5"/>
+  </g>
+</svg>

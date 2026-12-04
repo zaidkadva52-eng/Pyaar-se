@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#2b1f18">
+  <title>Studio Admin | Pyaar Se Bunaa</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/admin.css?v=3">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#adminMain">Skip to panel</a>
+
+  <!-- Gate: setup, sign in, recovery -->
+  <div class="admin-gate" data-gate>
+    <noscript>
+      <section class="gate-card">
+        <a class="gate-brand" href="index.html">
+          <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+          <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+        </a>
+        <p class="gate-kicker">JavaScript is off</p>
+        <h1>The studio panel needs JavaScript.</h1>
+        <p class="gate-copy">Turn JavaScript on in the browser, then reload this page. The storefront itself still works without it.</p>
+        <a class="gate-back" href="index.html">← Back to the store</a>
+      </section>
+    </noscript>
+
+    <section class="gate-card" data-gate-view="setup" hidden>
+      <a class="gate-brand" href="index.html">
+        <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <p class="gate-kicker">First-time setup</p>
+      <h1>Claim this panel.</h1>
+      <p class="gate-copy">This browser is opening the studio panel for the first time. Create a PIN to become the admin on this device.</p>
+      <form data-setup-form novalidate>
+        <label class="gate-field">
+          <span>Create PIN</span>
+          <input id="setupPin" type="password" inputmode="text" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+        </label>
+        <label class="gate-field">
+          <span>Confirm PIN</span>
+          <input id="setupPin2" type="password" inputmode="text" autocomplete="new-password" minlength="6" placeholder="Type it again" required>
+        </label>
+        <p class="gate-hint">Letters, numbers, or both. Minimum 6 characters. There is no email reset — a recovery code will be shown next.</p>
+        <p class="gate-error" data-setup-error role="alert"></p>
+        <button class="admin-btn gate-btn" type="submit" data-setup-submit>Create admin PIN</button>
+      </form>
+      <div class="gate-note-box">This panel is stored in this browser only. It cannot read WhatsApp chats. Orders still arrive on WhatsApp as usual.</div>
+      <a class="gate-back" href="index.html">← Back to the store</a>
+    </section>
+
+    <section class="gate-card" data-gate-view="recovery-show" hidden>
+      <a class="gate-brand" href="index.html">
+        <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <p class="gate-kicker">Save this now</p>
+      <h1 data-recovery-title>Your recovery code.</h1>
+      <p class="gate-copy" data-recovery-copy>If you forget your PIN, this code is the only way back in. It is shown only once.</p>
+      <div class="recovery-code" data-recovery-code aria-label="Recovery code">—</div>
+      <div class="button-row">
+        <button class="admin-btn ghost" type="button" data-recovery-copy-btn>Copy code</button>
+        <button class="admin-btn" type="button" data-recovery-continue>I saved it — open panel</button>
+      </div>
+      <div class="gate-note-box">Write it on paper or save it in your password manager. Do not post it anywhere. You can generate a new one later from Security.</div>
+    </section>
+
+    <section class="gate-card" data-gate-view="login" hidden>
+      <a class="gate-brand" href="index.html">
+        <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <p class="gate-kicker">Studio admin</p>
+      <h1>Welcome back.</h1>
+      <p class="gate-copy">Enter the admin PIN for this device.</p>
+      <form data-login-form novalidate>
+        <label class="gate-field">
+          <span>Admin PIN</span>
+          <input id="loginPin" type="password" inputmode="text" autocomplete="current-password" placeholder="Your PIN" required>
+        </label>
+        <p class="gate-error" data-login-error role="alert"></p>
+        <p class="gate-attempts" data-login-attempts></p>
+        <button class="admin-btn gate-btn" type="submit" data-login-submit>Open panel</button>
+      </form>
+      <div class="gate-divider"><span>or</span></div>
+      <button class="admin-btn ghost gate-google" type="button" data-google-login>
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.7-4.9H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z"/></svg>
+        Continue with Google
+      </button>
+      <p class="gate-hint" data-google-hint hidden></p>
+      <div class="gate-links">
+        <button type="button" class="link-btn" data-goto-recover>Forgot PIN?</button>
+        <a href="index.html">Back to store</a>
+      </div>
+    </section>
+
+    <section class="gate-card" data-gate-view="recover" hidden>
+      <a class="gate-brand" href="index.html">
+        <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <p class="gate-kicker">Recovery</p>
+      <h1>Reset your PIN.</h1>
+      <p class="gate-copy">Enter the recovery code you saved during setup, then choose a new PIN. A fresh recovery code will be shown next.</p>
+      <form data-recover-form novalidate>
+        <label class="gate-field">
+          <span>Recovery code</span>
+          <input id="recoverCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required>
+        </label>
+        <label class="gate-field">
+          <span>New PIN</span>
+          <input id="recoverPin" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+        </label>
+        <label class="gate-field">
+          <span>Confirm new PIN</span>
+          <input id="recoverPin2" type="password" autocomplete="new-password" minlength="6" placeholder="Type it again" required>
+        </label>
+        <p class="gate-error" data-recover-error role="alert"></p>
+        <button class="admin-btn gate-btn" type="submit" data-recover-submit>Reset PIN</button>
+      </form>
+      <div class="gate-links">
+        <button type="button" class="link-btn" data-back-login>← Back to sign in</button>
+      </div>
+    </section>
+
+    <section class="gate-card" data-gate-view="unsupported" hidden>
+      <a class="gate-brand" href="index.html">
+        <img src="assets/img/brand-mark.png" alt="" width="46" height="46">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <p class="gate-kicker">Browser not supported</p>
+      <h1>Open the panel over a secure address.</h1>
+      <p class="gate-copy">The admin panel needs the browser's encryption tools. Those are available on <strong>http://127.0.0.1</strong> and on any <strong>https://</strong> website, but not when a file is opened directly from storage.</p>
+      <div class="code-box">http://127.0.0.1:8080/admin.html</div>
+      <div class="gate-note-box">Start the local server, then open the address above. On the live website, use the https address.</div>
+      <a class="gate-back" href="index.html">← Back to the store</a>
+    </section>
+  </div>
+
+  <!-- Panel -->
+  <div class="admin-shell" data-shell hidden>
+    <aside class="admin-side">
+      <a class="admin-logo" href="index.html" title="Open the store">
+        <img src="assets/img/brand-mark.png" alt="" width="40" height="40">
+        <span><strong>Pyaar Se Bunaa</strong><small>Studio admin</small></span>
+      </a>
+      <nav class="admin-nav" data-tabs aria-label="Admin sections">
+        <button type="button" data-tab="overview" class="active">Overview</button>
+        <button type="button" data-tab="catalogue">Catalogue <span data-count-badge>0</span></button>
+        <button type="button" data-tab="design">Design &amp; words</button>
+        <button type="button" data-tab="settings">Store settings</button>
+        <button type="button" data-tab="backup">Backup</button>
+        <button type="button" data-tab="security">Security</button>
+      </nav>
+      <div class="admin-side-foot">
+        <span class="admin-pill">Studio admin · v2</span>
+        <a href="index.html" target="_blank" rel="noopener">View store ↗</a>
+        <button type="button" data-lock>Lock panel</button>
+      </div>
+    </aside>
+
+    <main class="admin-main" id="adminMain">
+      <header class="admin-topbar">
+        <div>
+          <p class="admin-kicker">Pyaar Se Bunaa · Studio</p>
+          <h1 data-page-title>Overview</h1>
+        </div>
+        <div class="admin-top-actions">
+          <span class="save-state" data-save-state>Saved</span>
+          <a class="admin-link" href="index.html" target="_blank" rel="noopener">View store ↗</a>
+          <button class="admin-btn small ghost" type="button" data-lock>Lock</button>
+        </div>
+      </header>
+
+      <section class="admin-view" data-view="overview">
+        <div class="stat-grid">
+          <div class="stat"><strong data-stat-live>—</strong><span>Pieces live</span></div>
+          <div class="stat"><strong data-stat-hidden>—</strong><span>Hidden</span></div>
+          <div class="stat"><strong data-stat-avg>—</strong><span>Average price</span></div>
+          <div class="stat"><strong data-stat-last>—</strong><span>Last sign-in</span></div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-card span-7">
+            <div class="card-head"><h2>Launch checklist</h2><span class="admin-pill" data-checklist-score>0/4</span></div>
+            <p class="card-copy">Tick these off as the shop gets ready. The list is saved on this device.</p>
+            <div class="task-list">
+              <label class="task">
+                <input type="checkbox" data-task="whatsapp">
+                <span><strong>WhatsApp number set</strong><small>Gives customers a fully written order — no paste step.</small></span>
+              </label>
+              <label class="task">
+                <input type="checkbox" data-task="photos">
+                <span><strong>Real product photos uploaded</strong><small>Replace the AI mock photos before launch.</small></span>
+              </label>
+              <label class="task">
+                <input type="checkbox" data-task="prices">
+                <span><strong>Prices and make times checked</strong><small>Confirm yarn cost, packaging and your hourly rate.</small></span>
+              </label>
+              <label class="task">
+                <input type="checkbox" data-task="domain">
+                <span><strong>Domain and hosting connected</strong><small>Move from localhost to a public https address.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-card span-5">
+            <h2>Quick actions</h2>
+            <div class="quick-actions">
+              <button type="button" data-cat-add>Add a new piece <span>+</span></button>
+              <button type="button" data-goto="catalogue">Edit catalogue <span>→</span></button>
+              <button type="button" data-goto="design">Change colours or words <span>→</span></button>
+              <button type="button" data-goto="settings">Change WhatsApp number <span>→</span></button>
+              <button type="button" data-goto="backup">Download a backup <span>→</span></button>
+            </div>
+            <div class="note-box"><strong>Local panel.</strong> Edits preview in this browser. To update the public site, download the generated file and replace it on your host. Customer orders still arrive on WhatsApp.</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head"><h2>Recent activity</h2><span class="admin-pill">This device</span></div>
+          <ul class="activity" data-activity></ul>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view="catalogue" hidden>
+        <div class="admin-card">
+          <div class="card-head">
+            <h2>Products &amp; prices</h2>
+            <span class="admin-pill">Draft</span>
+          </div>
+          <p class="card-copy">Full control of the store: add a piece, edit every detail, reorder, hide, or delete. Save the draft to preview it on this device. Download <code>products.js</code> and replace <code>assets/js/products.js</code> to publish it for everyone.</p>
+          <div class="button-row">
+            <button class="admin-btn dark" type="button" data-cat-add>Add new piece</button>
+            <button class="admin-btn" type="button" data-catalog-save>Save draft</button>
+            <button class="admin-btn ghost" type="button" data-catalog-discard>Discard changes</button>
+            <button class="admin-btn ghost" type="button" data-catalog-reset-all>Restore published catalogue</button>
+            <button class="admin-btn ghost" type="button" data-export-products>Download products.js</button>
+          </div>
+        </div>
+        <div class="cat-list" data-catalog-list></div>
+        <div class="note-box">A hidden piece disappears from the shop and homepage, but its direct link still works. Prices are in INR. Exporting includes every product, not only edited ones.</div>
+      </section>
+
+      <section class="admin-view" data-view="design" hidden>
+        <div class="admin-card">
+          <div class="card-head">
+            <h2>Colours &amp; shape</h2>
+            <span class="admin-pill">Every page</span>
+          </div>
+          <p class="card-copy">Pick a preset or change any colour. The whole storefront updates when you save. Nothing changes for visitors until you download <code>config.js</code> and replace it on your host.</p>
+          <div class="preset-row">
+            <button type="button" class="preset" data-preset="rosewater"><span class="preset-dots"><i style="background:#a74f62"></i><i style="background:#efd7d7"></i><i style="background:#e2e8d9"></i></span>Rosewater</button>
+            <button type="button" class="preset" data-preset="pistachio"><span class="preset-dots"><i style="background:#63744f"></i><i style="background:#e8ecd9"></i><i style="background:#f3e7d9"></i></span>Pistachio</button>
+            <button type="button" class="preset" data-preset="lavender"><span class="preset-dots"><i style="background:#7b5ea7"></i><i style="background:#ece4f2"></i><i style="background:#f1e8df"></i></span>Lavender</button>
+            <button type="button" class="preset" data-preset="clay"><span class="preset-dots"><i style="background:#b85c3f"></i><i style="background:#f6e2d7"></i><i style="background:#e7e3d5"></i></span>Soft clay</button>
+            <button type="button" class="preset" data-preset="midnight"><span class="preset-dots"><i style="background:#9c3f5a"></i><i style="background:#e9d8de"></i><i style="background:#dfe4d8"></i></span>Berry ink</button>
+          </div>
+
+          <div class="design-colors">
+            <label class="color-field"><span>Page background</span><input type="color" data-theme="ivory"><code data-theme-hex="ivory">#fbf5f2</code></label>
+            <label class="color-field"><span>Cards &amp; paper</span><input type="color" data-theme="paper"><code data-theme-hex="paper">#fffdfb</code></label>
+            <label class="color-field"><span>Soft tint</span><input type="color" data-theme="sand"><code data-theme-hex="sand">#f3e3e0</code></label>
+            <label class="color-field"><span>Main text</span><input type="color" data-theme="ink"><code data-theme-hex="ink">#2b1a22</code></label>
+            <label class="color-field"><span>Muted text</span><input type="color" data-theme="muted"><code data-theme-hex="muted">#6d5860</code></label>
+            <label class="color-field"><span>Accent (berry)</span><input type="color" data-theme="accent"><code data-theme-hex="accent">#a74f62</code></label>
+            <label class="color-field"><span>Accent dark</span><input type="color" data-theme="accentDark"><code data-theme-hex="accentDark">#84394a</code></label>
+            <label class="color-field"><span>Lines &amp; borders</span><input type="color" data-theme="line"><code data-theme-hex="line">#e8d6d3</code></label>
+            <label class="color-field"><span>Footer background</span><input type="color" data-theme="footerBg"><code data-theme-hex="footerBg">#24151d</code></label>
+            <label class="color-field"><span>Footer text</span><input type="color" data-theme="footerText"><code data-theme-hex="footerText">#f7ebe8</code></label>
+          </div>
+
+          <details class="design-more">
+            <summary>More colours</summary>
+            <div class="design-colors">
+              <label class="color-field"><span>Deep tint</span><input type="color" data-theme="sandDeep"><code data-theme-hex="sandDeep">#e9cfcd</code></label>
+              <label class="color-field"><span>Sage</span><input type="color" data-theme="sage"><code data-theme-hex="sage">#6b7a61</code></label>
+              <label class="color-field"><span>Sage dark</span><input type="color" data-theme="sageDark"><code data-theme-hex="sageDark">#536149</code></label>
+              <label class="color-field"><span>Soft line</span><input type="color" data-theme="lineSoft"><code data-theme-hex="lineSoft">#f2e6e3</code></label>
+              <label class="color-field"><span>Blush wash</span><input type="color" data-theme="blush"><code data-theme-hex="blush">#efd7d7</code></label>
+              <label class="color-field"><span>Pistachio wash</span><input type="color" data-theme="pistachio"><code data-theme-hex="pistachio">#e2e8d9</code></label>
+              <label class="color-field"><span>Cream</span><input type="color" data-theme="cream"><code data-theme-hex="cream">#fff8f4</code></label>
+            </div>
+          </details>
+
+          <div class="admin-field-grid design-shape">
+            <label class="admin-field">
+              <span>Hero picture shape</span>
+              <select data-theme="heroStyle">
+                <option value="arch">Arch</option>
+                <option value="rounded">Soft rounded</option>
+                <option value="pill">Tall pill</option>
+                <option value="square">Square</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Heading font</span>
+              <select data-theme="headingFont">
+                <option value="Fraunces">Fraunces (default)</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Palatino">Palatino</option>
+                <option value="System">System sans</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Body font</span>
+              <select data-theme="bodyFont">
+                <option value="Manrope">Manrope (default)</option>
+                <option value="System">System sans</option>
+                <option value="Georgia">Georgia</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Control roundness <output data-range-out="radius">14px</output></span>
+              <input type="range" min="0" max="24" step="1" data-theme-range="radius">
+            </label>
+            <label class="admin-field">
+              <span>Card roundness <output data-range-out="cardRadius">18px</output></span>
+              <input type="range" min="0" max="32" step="1" data-theme-range="cardRadius">
+            </label>
+          </div>
+          <p class="design-contrast" data-contrast-check></p>
+        </div>
+
+        <div class="admin-card">
+          <h2>Homepage words</h2>
+          <p class="card-copy">Change the homepage headings, sections, FAQ and buttons. <code>{city}</code>, <code>{year}</code> and <code>{brand}</code> are filled automatically. The hero title may contain simple HTML such as <code>&lt;em&gt;…&lt;/em&gt;</code>.</p>
+
+          <details class="content-group" open>
+            <summary>Top bar &amp; hero</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field full"><span>Announcement bar</span><input type="text" data-content="announcement"></label>
+              <label class="admin-field"><span>Hero eyebrow</span><input type="text" data-content="heroEyebrow"></label>
+              <label class="admin-field"><span>Header button</span><input type="text" data-content="headerCta"></label>
+              <label class="admin-field full"><span>Hero title (HTML allowed)</span><textarea rows="2" data-content="heroTitle"></textarea></label>
+              <label class="admin-field full"><span>Hero paragraph</span><textarea rows="3" data-content="heroText"></textarea></label>
+              <label class="admin-field"><span>Primary button</span><input type="text" data-content="heroPrimary"></label>
+              <label class="admin-field"><span>Secondary button</span><input type="text" data-content="heroSecondary"></label>
+              <label class="admin-field full"><span>Hero image path or URL</span><input type="text" data-content="heroImage"></label>
+              <label class="admin-field"><span>Image caption</span><input type="text" data-content="heroCaption"></label>
+              <label class="admin-field"><span>Image price line</span><input type="text" data-content="heroPrice"></label>
+              <label class="admin-field"><span>Trust chip 1</span><input type="text" data-content="trust1"></label>
+              <label class="admin-field"><span>Trust chip 2</span><input type="text" data-content="trust2"></label>
+              <label class="admin-field"><span>Trust chip 3</span><input type="text" data-content="trust3"></label>
+              <label class="admin-field"><span>Hero note 1</span><input type="text" data-content="heroNote1"></label>
+              <label class="admin-field"><span>Hero note 2</span><input type="text" data-content="heroNote2"></label>
+              <label class="admin-field"><span>Hero note 3</span><input type="text" data-content="heroNote3"></label>
+            </div>
+          </details>
+
+          <details class="content-group">
+            <summary>Category &amp; bestseller sections</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Category eyebrow</span><input type="text" data-content="categoriesEyebrow"></label>
+              <label class="admin-field"><span>Category heading</span><input type="text" data-content="categoriesTitle"></label>
+              <label class="admin-field full"><span>Category paragraph</span><textarea rows="2" data-content="categoriesText"></textarea></label>
+              <label class="admin-field"><span>Category button</span><input type="text" data-content="categoriesCta"></label>
+              <label class="admin-field"><span>Card 1 title</span><input type="text" data-content="category1Title"></label>
+              <label class="admin-field"><span>Card 1 subtitle</span><input type="text" data-content="category1Sub"></label>
+              <label class="admin-field full"><span>Card 1 image</span><input type="text" data-content="category1Image"></label>
+              <label class="admin-field"><span>Card 2 title</span><input type="text" data-content="category2Title"></label>
+              <label class="admin-field"><span>Card 2 subtitle</span><input type="text" data-content="category2Sub"></label>
+              <label class="admin-field full"><span>Card 2 image</span><input type="text" data-content="category2Image"></label>
+              <label class="admin-field"><span>Card 3 title</span><input type="text" data-content="category3Title"></label>
+              <label class="admin-field"><span>Card 3 subtitle</span><input type="text" data-content="category3Sub"></label>
+              <label class="admin-field full"><span>Card 3 image</span><input type="text" data-content="category3Image"></label>
+              <label class="admin-field"><span>Card 4 title</span><input type="text" data-content="category4Title"></label>
+              <label class="admin-field"><span>Card 4 subtitle</span><input type="text" data-content="category4Sub"></label>
+              <label class="admin-field full"><span>Card 4 image</span><input type="text" data-content="category4Image"></label>
+              <label class="admin-field"><span>Bestseller eyebrow</span><input type="text" data-content="bestsellersEyebrow"></label>
+              <label class="admin-field"><span>Bestseller heading</span><input type="text" data-content="bestsellersTitle"></label>
+              <label class="admin-field full"><span>Bestseller paragraph</span><textarea rows="2" data-content="bestsellersText"></textarea></label>
+              <label class="admin-field"><span>Bestseller button</span><input type="text" data-content="bestsellersCta"></label>
+            </div>
+          </details>
+
+          <details class="content-group">
+            <summary>How it works &amp; story</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>How eyebrow</span><input type="text" data-content="howEyebrow"></label>
+              <label class="admin-field"><span>How heading</span><input type="text" data-content="howTitle"></label>
+              <label class="admin-field full"><span>How paragraph</span><textarea rows="2" data-content="howText"></textarea></label>
+              <label class="admin-field"><span>Step 1 title</span><input type="text" data-content="step1Title"></label>
+              <label class="admin-field full"><span>Step 1 text</span><input type="text" data-content="step1Text"></label>
+              <label class="admin-field"><span>Step 2 title</span><input type="text" data-content="step2Title"></label>
+              <label class="admin-field full"><span>Step 2 text</span><input type="text" data-content="step2Text"></label>
+              <label class="admin-field"><span>Step 3 title</span><input type="text" data-content="step3Title"></label>
+              <label class="admin-field full"><span>Step 3 text</span><input type="text" data-content="step3Text"></label>
+              <label class="admin-field"><span>Step 4 title</span><input type="text" data-content="step4Title"></label>
+              <label class="admin-field full"><span>Step 4 text</span><input type="text" data-content="step4Text"></label>
+              <label class="admin-field"><span>Story eyebrow</span><input type="text" data-content="storyEyebrow"></label>
+              <label class="admin-field"><span>Story heading</span><input type="text" data-content="storyTitle"></label>
+              <label class="admin-field full"><span>Story paragraph 1</span><textarea rows="3" data-content="storyText1"></textarea></label>
+              <label class="admin-field full"><span>Story paragraph 2</span><textarea rows="3" data-content="storyText2"></textarea></label>
+              <label class="admin-field full"><span>Story image path or URL</span><input type="text" data-content="storyImage"></label>
+              <label class="admin-field"><span>Story point 1 title</span><input type="text" data-content="storyPoint1Title"></label>
+              <label class="admin-field full"><span>Story point 1 text</span><input type="text" data-content="storyPoint1Text"></label>
+              <label class="admin-field"><span>Story point 2 title</span><input type="text" data-content="storyPoint2Title"></label>
+              <label class="admin-field full"><span>Story point 2 text</span><input type="text" data-content="storyPoint2Text"></label>
+              <label class="admin-field"><span>Story point 3 title</span><input type="text" data-content="storyPoint3Title"></label>
+              <label class="admin-field full"><span>Story point 3 text</span><input type="text" data-content="storyPoint3Text"></label>
+              <label class="admin-field"><span>Story button</span><input type="text" data-content="storyCta"></label>
+            </div>
+          </details>
+
+          <details class="content-group">
+            <summary>Homepage FAQ &amp; closing call-to-action</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>FAQ eyebrow</span><input type="text" data-content="homeFaqEyebrow"></label>
+              <label class="admin-field"><span>FAQ heading</span><input type="text" data-content="homeFaqTitle"></label>
+              <label class="admin-field full"><span>FAQ paragraph</span><textarea rows="2" data-content="homeFaqText"></textarea></label>
+              <label class="admin-field"><span>FAQ button</span><input type="text" data-content="homeFaqCta"></label>
+              <label class="admin-field full"><span>Question 1</span><input type="text" data-content="homeFaq1Q"></label>
+              <label class="admin-field full"><span>Answer 1</span><textarea rows="3" data-content="homeFaq1A"></textarea></label>
+              <label class="admin-field full"><span>Question 2</span><input type="text" data-content="homeFaq2Q"></label>
+              <label class="admin-field full"><span>Answer 2</span><textarea rows="3" data-content="homeFaq2A"></textarea></label>
+              <label class="admin-field full"><span>Question 3</span><input type="text" data-content="homeFaq3Q"></label>
+              <label class="admin-field full"><span>Answer 3</span><textarea rows="3" data-content="homeFaq3A"></textarea></label>
+              <label class="admin-field full"><span>Question 4</span><input type="text" data-content="homeFaq4Q"></label>
+              <label class="admin-field full"><span>Answer 4</span><textarea rows="3" data-content="homeFaq4A"></textarea></label>
+              <label class="admin-field"><span>CTA heading</span><input type="text" data-content="ctaTitle"></label>
+              <label class="admin-field full"><span>CTA paragraph</span><textarea rows="2" data-content="ctaText"></textarea></label>
+              <label class="admin-field"><span>CTA button</span><input type="text" data-content="ctaButton"></label>
+            </div>
+          </details>
+
+          <details class="content-group">
+            <summary>Footer</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field full"><span>Footer paragraph</span><textarea rows="2" data-content="footerBlurb"></textarea></label>
+              <label class="admin-field"><span>Order link label</span><input type="text" data-content="footerOrder"></label>
+              <label class="admin-field"><span>Shop column heading</span><input type="text" data-content="footerHeadingShop"></label>
+              <label class="admin-field"><span>Help column heading</span><input type="text" data-content="footerHeadingHelp"></label>
+              <label class="admin-field"><span>Contact column heading</span><input type="text" data-content="footerHeadingContact"></label>
+              <label class="admin-field full"><span>Copyright line (<code>{year}</code>, <code>{brand}</code>, <code>{city}</code>)</span><input type="text" data-content="footerNote"></label>
+              <label class="admin-field full"><span>Prices line</span><input type="text" data-content="footerPrices"></label>
+            </div>
+          </details>
+        </div>
+
+        <div class="admin-card">
+          <h2>Other page headings</h2>
+          <p class="card-copy">Shop, custom order, story, FAQ and policy pages share the same colours and footer. Their main headings are editable here.</p>
+          <details class="content-group" open>
+            <summary>Shop page</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Eyebrow</span><input type="text" data-content="shopEyebrow"></label>
+              <label class="admin-field"><span>Heading</span><input type="text" data-content="shopTitle"></label>
+              <label class="admin-field full"><span>Intro</span><textarea rows="2" data-content="shopText"></textarea></label>
+              <label class="admin-field"><span>Closing heading</span><input type="text" data-content="shopCtaTitle"></label>
+              <label class="admin-field full"><span>Closing paragraph</span><textarea rows="2" data-content="shopCtaText"></textarea></label>
+              <label class="admin-field"><span>Closing button</span><input type="text" data-content="shopCtaButton"></label>
+            </div>
+          </details>
+          <details class="content-group">
+            <summary>Custom order page</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Eyebrow</span><input type="text" data-content="customEyebrow"></label>
+              <label class="admin-field"><span>Heading</span><input type="text" data-content="customTitle"></label>
+              <label class="admin-field full"><span>Intro</span><textarea rows="3" data-content="customText"></textarea></label>
+              <label class="admin-field"><span>Form heading</span><input type="text" data-content="customFormTitle"></label>
+              <label class="admin-field full"><span>Form note</span><input type="text" data-content="customFormText"></label>
+              <label class="admin-field"><span>Step 1 title</span><input type="text" data-content="customPoint1Title"></label>
+              <label class="admin-field full"><span>Step 1 text</span><input type="text" data-content="customPoint1Text"></label>
+              <label class="admin-field"><span>Step 2 title</span><input type="text" data-content="customPoint2Title"></label>
+              <label class="admin-field full"><span>Step 2 text</span><input type="text" data-content="customPoint2Text"></label>
+              <label class="admin-field"><span>Step 3 title</span><input type="text" data-content="customPoint3Title"></label>
+              <label class="admin-field full"><span>Step 3 text</span><input type="text" data-content="customPoint3Text"></label>
+              <label class="admin-field"><span>Step 4 title</span><input type="text" data-content="customPoint4Title"></label>
+              <label class="admin-field full"><span>Step 4 text</span><input type="text" data-content="customPoint4Text"></label>
+              <label class="admin-field full"><span>Checkbox note</span><input type="text" data-content="customTerms"></label>
+            </div>
+          </details>
+          <details class="content-group">
+            <summary>Story page</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Eyebrow</span><input type="text" data-content="aboutEyebrow"></label>
+              <label class="admin-field"><span>Heading</span><input type="text" data-content="aboutTitle"></label>
+              <label class="admin-field full"><span>Intro</span><textarea rows="3" data-content="aboutText"></textarea></label>
+              <label class="admin-field full"><span>“Made with love” line (HTML allowed)</span><textarea rows="2" data-content="aboutMeaning"></textarea></label>
+              <label class="admin-field full"><span>City line (<code>{city}</code>)</span><textarea rows="2" data-content="aboutText3"></textarea></label>
+              <label class="admin-field full"><span>Why we started · paragraph 1</span><textarea rows="3" data-content="aboutWhy1"></textarea></label>
+              <label class="admin-field full"><span>Why we started · paragraph 2</span><textarea rows="3" data-content="aboutWhy2"></textarea></label>
+              <label class="admin-field full"><span>Why we started · paragraph 3</span><textarea rows="2" data-content="aboutWhy3"></textarea></label>
+              <label class="admin-field"><span>Process 1 title</span><input type="text" data-content="aboutProcess1Title"></label>
+              <label class="admin-field full"><span>Process 1 text</span><input type="text" data-content="aboutProcess1Text"></label>
+              <label class="admin-field"><span>Process 2 title</span><input type="text" data-content="aboutProcess2Title"></label>
+              <label class="admin-field full"><span>Process 2 text</span><input type="text" data-content="aboutProcess2Text"></label>
+              <label class="admin-field"><span>Process 3 title</span><input type="text" data-content="aboutProcess3Title"></label>
+              <label class="admin-field full"><span>Process 3 text</span><input type="text" data-content="aboutProcess3Text"></label>
+              <label class="admin-field"><span>Process 4 title</span><input type="text" data-content="aboutProcess4Title"></label>
+              <label class="admin-field full"><span>Process 4 text</span><input type="text" data-content="aboutProcess4Text"></label>
+              <label class="admin-field full"><span>Care paragraph 1 (HTML allowed)</span><textarea rows="3" data-content="aboutCare1"></textarea></label>
+              <label class="admin-field full"><span>Care paragraph 2 (HTML allowed)</span><textarea rows="3" data-content="aboutCare2"></textarea></label>
+              <label class="admin-field full"><span>Care paragraph 3 (HTML allowed)</span><textarea rows="3" data-content="aboutCare3"></textarea></label>
+              <label class="admin-field full"><span>Care paragraph 4 (HTML allowed)</span><textarea rows="3" data-content="aboutCare4"></textarea></label>
+              <label class="admin-field full"><span>Closing paragraph</span><textarea rows="3" data-content="aboutCloseText"></textarea></label>
+              <label class="admin-field"><span>Closing heading</span><input type="text" data-content="aboutCtaTitle"></label>
+              <label class="admin-field full"><span>Closing text</span><textarea rows="2" data-content="aboutCtaText"></textarea></label>
+              <label class="admin-field"><span>Closing button</span><input type="text" data-content="aboutCtaButton"></label>
+            </div>
+          </details>
+          <details class="content-group">
+            <summary>FAQ page</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Eyebrow</span><input type="text" data-content="faqEyebrow"></label>
+              <label class="admin-field"><span>Heading</span><input type="text" data-content="faqTitle"></label>
+              <label class="admin-field full"><span>Intro</span><textarea rows="2" data-content="faqText"></textarea></label>
+              <label class="admin-field full"><span>Question 1</span><input type="text" data-content="faqQ1"></label>
+              <label class="admin-field full"><span>Answer 1 (HTML allowed)</span><textarea rows="3" data-content="faqA1"></textarea></label>
+              <label class="admin-field full"><span>Question 2</span><input type="text" data-content="faqQ2"></label>
+              <label class="admin-field full"><span>Answer 2 (HTML allowed)</span><textarea rows="3" data-content="faqA2"></textarea></label>
+              <label class="admin-field full"><span>Question 3</span><input type="text" data-content="faqQ3"></label>
+              <label class="admin-field full"><span>Answer 3 (HTML allowed)</span><textarea rows="3" data-content="faqA3"></textarea></label>
+              <label class="admin-field full"><span>Question 4</span><input type="text" data-content="faqQ4"></label>
+              <label class="admin-field full"><span>Answer 4 (HTML allowed)</span><textarea rows="3" data-content="faqA4"></textarea></label>
+              <label class="admin-field full"><span>Question 5</span><input type="text" data-content="faqQ5"></label>
+              <label class="admin-field full"><span>Answer 5 (HTML allowed)</span><textarea rows="3" data-content="faqA5"></textarea></label>
+              <label class="admin-field full"><span>Question 6</span><input type="text" data-content="faqQ6"></label>
+              <label class="admin-field full"><span>Answer 6 (HTML allowed)</span><textarea rows="3" data-content="faqA6"></textarea></label>
+              <label class="admin-field full"><span>Question 7</span><input type="text" data-content="faqQ7"></label>
+              <label class="admin-field full"><span>Answer 7 (HTML allowed)</span><textarea rows="3" data-content="faqA7"></textarea></label>
+              <label class="admin-field full"><span>Question 8</span><input type="text" data-content="faqQ8"></label>
+              <label class="admin-field full"><span>Answer 8 (HTML allowed)</span><textarea rows="3" data-content="faqA8"></textarea></label>
+              <label class="admin-field full"><span>Question 9</span><input type="text" data-content="faqQ9"></label>
+              <label class="admin-field full"><span>Answer 9 (HTML allowed)</span><textarea rows="3" data-content="faqA9"></textarea></label>
+              <label class="admin-field full"><span>Question 10</span><input type="text" data-content="faqQ10"></label>
+              <label class="admin-field full"><span>Answer 10 (HTML allowed)</span><textarea rows="3" data-content="faqA10"></textarea></label>
+              <label class="admin-field full"><span>Question 11</span><input type="text" data-content="faqQ11"></label>
+              <label class="admin-field full"><span>Answer 11 (HTML allowed)</span><textarea rows="3" data-content="faqA11"></textarea></label>
+              <label class="admin-field"><span>Closing heading</span><input type="text" data-content="faqCtaTitle"></label>
+              <label class="admin-field full"><span>Closing paragraph</span><textarea rows="2" data-content="faqCtaText"></textarea></label>
+              <label class="admin-field"><span>Closing button</span><input type="text" data-content="faqCtaButton"></label>
+            </div>
+          </details>
+          <details class="content-group">
+            <summary>Policies page</summary>
+            <div class="admin-field-grid">
+              <label class="admin-field"><span>Eyebrow</span><input type="text" data-content="policiesEyebrow"></label>
+              <label class="admin-field"><span>Heading</span><input type="text" data-content="policiesTitle"></label>
+            </div>
+          </details>
+        </div>
+
+        <div class="admin-card">
+          <h2>Custom CSS</h2>
+          <p class="card-copy">For small changes the controls above do not cover. This is loaded after the main stylesheet on every page. Test carefully; a broken rule can hide a section.</p>
+          <label class="admin-field full">
+            <span>Extra CSS</span>
+            <textarea class="code-area" data-custom-css rows="10" spellcheck="false" placeholder=".hero h1 { letter-spacing: -0.05em; }"></textarea>
+          </label>
+        </div>
+
+        <div class="admin-card">
+          <div class="button-row">
+            <button class="admin-btn" type="button" data-design-save>Save design draft</button>
+            <button class="admin-btn ghost" type="button" data-design-discard>Discard changes</button>
+            <button class="admin-btn dark" type="button" data-design-preview>Preview store ↗</button>
+            <button class="admin-btn ghost" type="button" data-design-reset>Reset to default</button>
+            <button class="admin-btn ghost" type="button" data-export-config>Download config.js</button>
+          </div>
+          <div class="note-box"><strong>Publish in two steps.</strong> Save the draft, download <code>config.js</code>, replace <code>assets/js/config.js</code> on your host, then redeploy. The preview opens in this browser with the draft applied.</div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view="settings" hidden>
+        <div class="admin-card">
+          <h2>WhatsApp &amp; store details</h2>
+          <p class="card-copy">Add the WhatsApp Business number to unlock fully written order messages. Country code with the number, digits only. Example: <code>919876543210</code>.</p>
+          <form data-settings-form novalidate>
+            <div class="admin-field-grid">
+              <label class="admin-field">
+                <span>Brand name</span>
+                <input type="text" data-setting="brand" placeholder="Pyaar Se Bunaa" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Tagline</span>
+                <input type="text" data-setting="tagline" placeholder="Handmade crochet gifts, made with love in India" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Order channel</span>
+                <select data-setting="orderChannel">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram DM</option>
+                </select>
+              </label>
+              <label class="admin-field">
+                <span>Instagram link</span>
+                <input type="url" data-setting="instagram" placeholder="https://instagram.com/pyaarsebunaa" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Instagram handle</span>
+                <input type="text" data-setting="instagramHandle" placeholder="@pyaarsebunaa" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Saved WhatsApp link (fallback)</span>
+                <input type="url" data-setting="whatsappMessageUrl" placeholder="https://wa.me/message/…" autocomplete="off">
+                <small>Used when no phone number is set. It cannot carry a typed message.</small>
+              </label>
+              <label class="admin-field">
+                <span>WhatsApp number</span>
+                <input type="text" inputmode="numeric" data-setting="phone" placeholder="919876543210" autocomplete="off">
+                <small>Leave empty to keep the saved wa.me link and paste fallback.</small>
+              </label>
+              <label class="admin-field">
+                <span>Display number</span>
+                <input type="text" data-setting="phoneDisplay" placeholder="+91 98765 43210" autocomplete="off">
+                <small>Shown to customers if you add it to the footer later.</small>
+              </label>
+              <label class="admin-field">
+                <span>City / state</span>
+                <input type="text" data-setting="city" placeholder="Jaipur, Rajasthan" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Reply time</span>
+                <input type="text" data-setting="responseTime" placeholder="within 2-3 hours" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Working hours</span>
+                <input type="text" data-setting="hours" placeholder="Mon-Sat, 10am-7pm IST" autocomplete="off">
+              </label>
+              <label class="admin-field">
+                <span>Free shipping over (₹)</span>
+                <input type="number" inputmode="numeric" min="0" step="1" data-setting="freeShipping" placeholder="999">
+              </label>
+            </div>
+            <p class="gate-error" data-settings-error role="alert"></p>
+            <div class="button-row">
+              <button class="admin-btn" type="submit">Save draft</button>
+              <button class="admin-btn ghost" type="button" data-settings-discard>Discard changes</button>
+              <button class="admin-btn dark" type="button" data-export-config>Download config.js</button>
+            </div>
+          </form>
+          <div class="note-box"><strong>Two steps to publish.</strong> Download <code>config.js</code>, replace <code>assets/js/config.js</code> on your host, then redeploy. Without a number the store keeps using the click-to-chat link and copies the order text.</div>
+        </div>
+
+        <div class="admin-card" data-cloud-card>
+          <div class="card-head">
+            <h2>Cloud sync &amp; Google login</h2>
+            <span class="admin-pill" data-cloud-status>Not set up</span>
+          </div>
+          <p class="card-copy">Connect the studio panel and the public storefront to one Firebase project. Then catalogue and design changes can reach every device, and you can sign in with Google as well as the PIN.</p>
+          <div class="admin-field-grid">
+            <label class="admin-field full">
+              <span>Firebase web config (JSON)</span>
+              <textarea class="code-area" data-cloud-config rows="7" spellcheck="false" placeholder='{"apiKey":"AIza…","authDomain":"your-project.firebaseapp.com","projectId":"your-project","appId":"1:…:web:…"}'></textarea>
+              <small>Firebase Console → Project settings → Your apps → Web app → SDK setup and configuration → Config.</small>
+            </label>
+            <label class="admin-field full">
+              <span>Owner Gmail address(es)</span>
+              <input type="text" data-cloud-owners placeholder="you@gmail.com" autocomplete="off">
+              <small>Only these Google accounts can open the panel. Separate more than one with a comma. Plain addresses stay on this device; the exported file stores only a SHA-256 hash.</small>
+            </label>
+            <label class="admin-field">
+              <span>Firestore document path</span>
+              <input type="text" data-cloud-path placeholder="studios/pyaar-se-bunaa" autocomplete="off">
+              <small>Leave as shown unless you know Firestore paths.</small>
+            </label>
+            <div class="cloud-switches">
+              <label class="switch"><input type="checkbox" data-cloud-enabled> <span>Enable cloud sync</span></label>
+              <label class="switch"><input type="checkbox" data-cloud-autopush> <span>Auto-upload each save</span></label>
+            </div>
+          </div>
+          <p class="gate-error" data-cloud-error role="alert"></p>
+          <div class="button-row">
+            <button class="admin-btn" type="button" data-cloud-save>Save cloud settings</button>
+            <button class="admin-btn dark" type="button" data-cloud-google>Connect Google</button>
+            <button class="admin-btn ghost" type="button" data-cloud-signout>Sign out of Google</button>
+          </div>
+          <div class="button-row">
+            <button class="admin-btn ghost" type="button" data-cloud-push>Upload this device → cloud</button>
+            <button class="admin-btn ghost" type="button" data-cloud-pull>Pull cloud → this device</button>
+          </div>
+          <div class="note-box"><strong>Security rule is the real lock.</strong> Hiding the panel and checking the email in the browser are convenience. Firestore rules must allow writes only from your Gmail address. The setup guide below includes the exact rules.</div>
+          <details class="cloud-help">
+            <summary>Firebase setup guide — 6 steps</summary>
+            <ol>
+              <li>Create a project at <strong>console.firebase.google.com</strong>.</li>
+              <li>Add a <strong>Web app</strong> and copy its config JSON into the box above.</li>
+              <li>Enable <strong>Authentication → Google</strong>.</li>
+              <li>Create a <strong>Firestore Database</strong> in production mode.</li>
+              <li>Paste the rules from <code>FIREBASE-SETUP.md</code> into Firestore → Rules, replacing the owner email. Publish.</li>
+              <li>Add your live domain (and <code>localhost</code>) under Authentication → Settings → Authorized domains. Then save here, connect Google, upload once.</li>
+            </ol>
+            <p class="admin-hint">The public store reads the same document. After the first upload, export <code>config.js</code> and replace it on the host so visitors can read the cloud catalogue.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view="backup" hidden>
+        <div class="admin-grid">
+          <div class="admin-card span-6">
+            <h2>Backup &amp; move</h2>
+            <p class="card-copy">The backup file holds the PIN hash, recovery hash, drafts, checklist and activity. Keep it private. Restore it on a new phone to use the same PIN there.</p>
+            <div class="button-row">
+              <button class="admin-btn" type="button" data-backup-download>Download backup (.json)</button>
+            </div>
+            <label class="file-field">
+              <span>Restore a backup</span>
+              <input type="file" accept=".json,application/json" data-backup-file>
+            </label>
+            <p class="admin-hint">Restoring replaces the panel data in this browser. It does not touch the live website files.</p>
+          </div>
+
+          <div class="admin-card span-6">
+            <h2>Publish files</h2>
+            <p class="card-copy">These are the two files that change the public storefront. Download, replace, redeploy.</p>
+            <div class="quick-actions">
+              <button type="button" data-export-products>Download products.js <span>↓</span></button>
+              <button type="button" data-export-config>Download config.js <span>↓</span></button>
+            </div>
+            <div class="note-box">Current host: replace <code>assets/js/products.js</code> and <code>assets/js/config.js</code>. If you moved to a new host, upload the whole <code>website</code> folder instead.</div>
+          </div>
+        </div>
+
+        <div class="admin-card danger-zone">
+          <h2>Erase panel data</h2>
+          <p class="card-copy">Removes the PIN, recovery code, drafts, checklist and activity from this browser. Exported files and the live website are not affected.</p>
+          <button class="admin-btn danger" type="button" data-wipe>Erase this browser's panel data</button>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view="security" hidden>
+        <div class="admin-grid">
+          <div class="admin-card span-6">
+            <h2>Change PIN</h2>
+            <form data-pin-form novalidate>
+              <label class="admin-field">
+                <span>Current PIN</span>
+                <input type="password" id="currentPin" autocomplete="current-password" required>
+              </label>
+              <label class="admin-field">
+                <span>New PIN</span>
+                <input type="password" id="newPin" autocomplete="new-password" minlength="6" required>
+              </label>
+              <label class="admin-field">
+                <span>Confirm new PIN</span>
+                <input type="password" id="newPin2" autocomplete="new-password" minlength="6" required>
+              </label>
+              <p class="gate-error" data-pin-error role="alert"></p>
+              <button class="admin-btn" type="submit">Update PIN</button>
+            </form>
+          </div>
+
+          <div class="admin-card span-6">
+            <h2>Recovery code</h2>
+            <p class="card-copy">Generate a new recovery code if you lost the old one. It replaces the old code immediately.</p>
+            <form data-regen-form novalidate>
+              <label class="admin-field">
+                <span>Confirm with your PIN</span>
+                <input type="password" id="regenPin" autocomplete="current-password" required>
+              </label>
+              <p class="gate-error" data-regen-error role="alert"></p>
+              <button class="admin-btn ghost" type="submit">Generate new code</button>
+            </form>
+            <div class="regen-output" data-regen-output hidden>
+              <span class="admin-pill">New recovery code</span>
+              <div class="recovery-code small" data-regen-code>—</div>
+              <button class="admin-btn ghost small" type="button" data-regen-copy>Copy code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>Session</h2>
+          <p class="card-copy">The panel locks automatically after 45 minutes of no activity, and when this tab is closed. Lock it yourself whenever you hand the phone to someone.</p>
+          <div class="button-row">
+            <button class="admin-btn" type="button" data-lock>Lock now</button>
+            <button class="admin-btn ghost" type="button" data-lock-signout>Lock &amp; clear this session</button>
+          </div>
+          <div class="note-box"><strong>Honest limit.</strong> This is a browser-level lock, not a server login. It protects the panel from casual access on your device. A public multi-device admin needs a backend such as Supabase — that is the next step when orders grow.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" data-product-dialog>
+    <form data-product-form novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="admin-kicker">Catalogue</p>
+          <h2 data-product-dialog-title>Add a new piece</h2>
+        </div>
+        <button class="dialog-x" type="button" data-product-cancel aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-grid">
+          <label class="admin-field full">
+            <span>Name</span>
+            <input type="text" data-pf="name" placeholder="e.g. Rose Hair Clip" autocomplete="off" required>
+          </label>
+          <label class="admin-field">
+            <span>Category</span>
+            <input type="text" data-pf="category" list="category-options" placeholder="Keychains" autocomplete="off" required>
+          </label>
+          <label class="admin-field">
+            <span>Price (₹)</span>
+            <input type="number" data-pf="price" min="0" step="1" inputmode="numeric" placeholder="499" required>
+          </label>
+          <label class="admin-field">
+            <span>Make time</span>
+            <input type="text" data-pf="makeTime" placeholder="3-5 days" autocomplete="off" required>
+          </label>
+          <label class="admin-field">
+            <span>Badge (optional)</span>
+            <input type="text" data-pf="badge" placeholder="New, Bestseller, Under ₹500" autocomplete="off">
+          </label>
+          <label class="admin-field full">
+            <span>Short line shown on cards</span>
+            <input type="text" data-pf="short" placeholder="One clear sentence about the piece." autocomplete="off" maxlength="120" required>
+          </label>
+          <label class="admin-field full">
+            <span>Image path or URL</span>
+            <input type="text" data-pf="image" list="photo-options" placeholder="assets/img/photos/pink-crochet-bow.jpg" autocomplete="off" required>
+            <small>Upload a new photo to <code>assets/img/photos/</code> first, then type its path. You can also paste a full https image URL.</small>
+          </label>
+          <label class="admin-field full">
+            <span>More photos (optional)</span>
+            <input type="text" data-pf="extraImages" placeholder="assets/img/photos/pink-crochet-bow-2.jpg, https://…" autocomplete="off">
+            <small>Separate extra gallery photos with commas. Leave empty for a single photo.</small>
+          </label>
+          <div class="dialog-preview full">
+            <img data-pf-preview src="assets/img/photos/pink-crochet-bow.jpg" alt="Product photo preview" width="120" height="150">
+            <div><strong>Photo preview</strong><span data-pf-preview-note>Use a 4:5 photo, at least 900 × 1125 px.</span></div>
+          </div>
+          <label class="admin-field full">
+            <span>Description</span>
+            <textarea data-pf="description" rows="3" placeholder="What makes this piece special, size, and how it is made." required></textarea>
+          </label>
+          <label class="admin-field full">
+            <span>Details &amp; materials</span>
+            <textarea data-pf="details" rows="2" placeholder="Size, yarn, hardware, what is included."></textarea>
+          </label>
+          <label class="admin-field full">
+            <span>Care</span>
+            <textarea data-pf="care" rows="2" placeholder="How to clean and store it."></textarea>
+          </label>
+          <label class="admin-field full">
+            <span>Palettes (comma separated)</span>
+            <input type="text" data-pf="colors" placeholder="Ivory &amp; sage, Dusty rose, Custom palette" autocomplete="off">
+          </label>
+          <label class="admin-field full">
+            <span>What's included (comma separated)</span>
+            <input type="text" data-pf="includes" placeholder="Gift wrap, Care card, Handwritten note" autocomplete="off">
+          </label>
+          <div class="dialog-checks full">
+            <label class="switch"><input type="checkbox" data-pf="bestseller"> <span>Show in bestsellers</span></label>
+            <label class="switch"><input type="checkbox" data-pf="hidden"> <span>Hide from the shop</span></label>
+          </div>
+        </div>
+        <p class="gate-error" data-product-error role="alert"></p>
+      </div>
+      <div class="dialog-foot">
+        <button class="admin-btn ghost" type="button" data-product-cancel>Cancel</button>
+        <button class="admin-btn" type="submit">Save piece</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="category-options"></datalist>
+  <datalist id="photo-options"></datalist>
+
+  <div class="toast" data-admin-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/products.js?v=4"></script>
+  <script src="assets/js/admin.js?v=4"></script>
+</body>
+</html>

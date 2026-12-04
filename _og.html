@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-roman.woff2") format("woff2"); font-weight: 400 600; font-style: normal; }
+  @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 400 600; font-style: italic; }
+  @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body { background: #fbf5f2; color: #2b1a22; font-family: "Manrope", sans-serif; overflow: hidden; }
+  .wrap { display: grid; grid-template-columns: 1fr 366px; gap: 54px; align-items: center; height: 100%; padding: 52px 64px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .brand img { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #e8d6d3; }
+  .brand strong { display: block; font-family: "Fraunces", serif; font-size: 26px; font-weight: 500; line-height: 1.05; }
+  .brand small { display: block; font-size: 8px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #6d5860; margin-top: 5px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #a74f62; margin-bottom: 16px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+  h1 { font-family: "Fraunces", serif; font-weight: 400; font-size: 76px; line-height: 1; letter-spacing: -.035em; margin: 0 0 20px; }
+  h1 em { color: #a74f62; font-style: italic; }
+  p { font-size: 14px; line-height: 1.6; color: #6d5860; max-width: 520px; margin: 0; }
+  .foot { display: flex; gap: 18px; margin-top: 28px; font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #2b1a22; }
+  .foot span { color: #a74f62; }
+  .frame { border: 1px solid #e8d6d3; overflow: hidden; background: #f3e3e0; height: 506px; border-radius: 180px 180px 18px 18px; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <img src="assets/img/brand-mark.png" alt="">
+        <div><strong>Pyaar Se Bunaa</strong><small>Handmade crochet</small></div>
+      </div>
+      <div class="eyebrow">Made to order · India</div>
+      <h1>Little gifts,<br><em>made to keep.</em></h1>
+      <p>Hand-crocheted keychains, bookmarks, bows, clips, and personalised letters, made in small batches with cotton yarn.</p>
+      <div class="foot"><span>@pyaarsebunaa</span> Pan-India shipping <span>pyaarsebunaa</span></div>
+    </div>
+    <div class="frame"><img src="assets/img/photos/flower-string-bookmarks.jpg" alt=""></div>
+  </div>
+</body>
+</html>
