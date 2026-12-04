@@ -376,9 +376,32 @@
 
   /* ---------- Gate ---------- */
 
+  function isLocalHost() {
+    const host = (window.location && window.location.hostname) || "";
+    return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  }
+
   function setGateError(selector, message) {
     const el = $(selector);
     if (el) el.textContent = message || "";
+  }
+
+  function refreshLoginMode() {
+    const hasLocalPin = Boolean(getJSON(KEYS.cred, null));
+    const form = $("[data-login-form]");
+    const divider = $("[data-login-divider]");
+    const recoverBtn = $("[data-goto-recover]");
+    const title = $("[data-login-title]");
+    const copy = $("[data-login-copy]");
+    if (form) form.hidden = !hasLocalPin;
+    if (divider) divider.hidden = !hasLocalPin;
+    if (recoverBtn) recoverBtn.hidden = !hasLocalPin;
+    if (title) title.textContent = hasLocalPin ? "Welcome back." : "Owner sign in.";
+    if (copy) {
+      copy.textContent = hasLocalPin
+        ? "Enter the admin PIN for this device, or continue with Google."
+        : "Sign in with the owner Google account to open the studio panel.";
+    }
   }
 
   function showGate(name) {
@@ -392,11 +415,14 @@
     $$("[data-gate-view]").forEach((view) => {
       view.hidden = view.dataset.gateView !== name;
     });
-    const card = $(`[data-gate-view="${name}"]`);
-    const focusTarget = card ? card.querySelector("input, button") : null;
-    if (focusTarget) setTimeout(() => focusTarget.focus(), 60);
-    if (name === "login") refreshLoginLock();
+    if (name === "login") {
+      refreshLoginMode();
+      refreshLoginLock();
+    }
     refreshGoogleGate();
+    const card = $(`[data-gate-view="${name}"]`);
+    const focusTarget = card ? Array.from(card.querySelectorAll("input, button")).find((el) => !el.hidden && !el.closest("[hidden]") && !el.disabled) : null;
+    if (focusTarget) setTimeout(() => focusTarget.focus(), 60);
   }
 
   function refreshLoginLock() {
@@ -452,6 +478,10 @@
   async function handleSetup(event) {
     event.preventDefault();
     if (state.busy) return;
+    if (!isLocalHost()) {
+      showGate("login");
+      return;
+    }
     const pinEl = $("#setupPin");
     const pin2El = $("#setupPin2");
     const submit = $("[data-setup-submit]");
@@ -701,11 +731,17 @@
     }
     refreshGoogleGate();
     const credential = getJSON(KEYS.cred, null);
-    if (!credential || !credential.hash || !credential.salt) {
+    if (credential && credential.hash && credential.salt) {
+      state.cred = credential;
+      if (hasSession()) openPanel();
+      else showGate("login");
+      return;
+    }
+    const cloud = readCloudSettings();
+    if (isLocalHost() && !cloud.config) {
       showGate("setup");
       return;
     }
-    state.cred = credential;
     if (hasSession()) openPanel();
     else showGate("login");
   }
@@ -1767,8 +1803,10 @@
     if (hint) {
       hint.hidden = ready;
       if (!ready) {
-        hint.textContent =
-          "Google login is off. Sign in with the PIN, then open Settings → Cloud sync and add Firebase plus your Gmail address.";
+        const hasLocalPin = Boolean(getJSON(KEYS.cred, null));
+        hint.textContent = hasLocalPin
+          ? "Google login is off. Sign in with the PIN, then open Settings → Cloud sync and add Firebase plus your Gmail address."
+          : "Panel is locked to the owner Google account. Add your Firebase web config in assets/js/config.js (cloud.config) to enable Google sign-in.";
       }
     }
   }
