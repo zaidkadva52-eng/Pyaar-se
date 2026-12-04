@@ -218,8 +218,15 @@ window.SITE = {
   // This is a public web config, not a secret. The owner email is never stored
   // here; only a SHA-256 hash is used for the admin check.
   cloud: {
-    enabled: false,
-    config: null,
+    enabled: true,
+    config: {
+      apiKey: "AIzaSyDYoRbLLqPVNY0EAZWQJ-j4knG6CbI4IVs",
+      authDomain: "lucid-flare-hv4kj.firebaseapp.com",
+      projectId: "lucid-flare-hv4kj",
+      storageBucket: "lucid-flare-hv4kj.firebasestorage.app",
+      messagingSenderId: "841205666531",
+      appId: "1:841205666531:web:56dbe289ede306c4f0abd6"
+    },
     docPath: "studios/pyaar-se-bunaa",
     ownerEmailHashes: ["070f3f093f0e35e7099e5a4f1e3d0097aed6bac1405612f1ace4b73750566cb2"]
   }
